@@ -53,13 +53,6 @@
     }, reduceMotion ? 0 : 580);
   }
 
-  function tryBootSound() {
-    const audio = document.getElementById("boot-audio");
-    if (!audio || reduceMotion) return;
-    audio.volume = 0.4;
-    audio.play().catch(() => {});
-  }
-
   function renderBoot(text) {
     bootTarget.textContent = text;
     const cursor = document.createElement("span");
@@ -100,7 +93,6 @@
 
   async function runBootSequence() {
     overlay.setAttribute("aria-busy", "true");
-    tryBootSound();
     logoTarget.classList.add("active-glow");
     await wait(reduceMotion ? 200 : 700);
     if (skipped) return;
